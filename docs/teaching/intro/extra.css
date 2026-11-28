@@ -1,0 +1,66 @@
+
+/* ---- 入门版: 交互可视化 ---- */
+/* 图表颜色: 按 dataviz 规范验证过的分类色 (浅色/深色各一套, 已对本页表面色做过色盲与对比度检查) */
+:root{
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#008300; --s7:#6250d6; --s8:#e34948;
+  --div-neg:#2a78d6; --div-pos:#e34948; --div-mid:#f0efec; --grid:#e1e0d9; --axis:#c3c2b7;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
+    --div-neg:#3987e5; --div-pos:#e66767; --div-mid:#383835; --grid:#2c2c2a; --axis:#383835;
+  }
+}
+:root[data-theme="dark"]{
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#0ca30c; --s7:#9085e9; --s8:#e66767;
+  --div-neg:#3987e5; --div-pos:#e66767; --div-mid:#383835; --grid:#2c2c2a; --axis:#383835;
+}
+
+figure.viz-fig{padding:14px 14px 12px}
+.viz{position:relative;min-width:0}
+.viz canvas{display:block;max-width:100%}
+.viz canvas.drag{touch-action:none;cursor:grab}
+.viz canvas.drag:active{cursor:grabbing}
+.viz canvas.hdrag{touch-action:pan-y;cursor:ew-resize}
+.viz .ctls{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 10px;font-size:13.5px}
+.viz .ctls+.ctls{margin-top:-2px}
+.viz .ctl{display:flex;align-items:center;gap:8px;min-width:0}
+.viz .ctl label{color:var(--muted);white-space:nowrap}
+.viz input[type=range]{width:150px;max-width:42vw;accent-color:var(--violet);margin:0}
+.viz output{font-variant-numeric:tabular-nums;min-width:3.6em;color:var(--ink);font-weight:600}
+.viz .btns{display:flex;flex-wrap:wrap;gap:6px}
+.viz button{font:inherit;font-size:13px;line-height:1.4;padding:4px 12px;border-radius:999px;border:1px solid var(--line2);
+  background:var(--surface);color:var(--ink);cursor:pointer}
+.viz button:hover{border-color:var(--violet)}
+.viz button[aria-pressed="true"]{background:var(--violet-tint);border-color:var(--violet);color:var(--violet);font-weight:600}
+.viz button:focus-visible,.viz input:focus-visible{outline:2px solid var(--violet);outline-offset:2px}
+.viz .readout{font-size:14px;line-height:1.75;margin-top:10px;padding:8px 12px;background:var(--bg);border-radius:8px;
+  font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.viz .readout b{color:var(--violet)}
+.viz .row2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;align-items:start}
+.viz .row2>div{min-width:0}
+.viz .row2.tight{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}   /* 左右对照的两张图, 手机上也并排 */
+.viz .ptitle{font-size:12.5px;color:var(--muted);margin:0 0 6px;font-weight:600;letter-spacing:.04em}
+.viz .tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--surface);font-size:12px;line-height:1.5;
+  padding:4px 8px;border-radius:6px;white-space:nowrap;z-index:2;transform:translate(-50%,calc(-100% - 10px))}
+.viz .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin:6px 0 0}
+.viz .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.viz .legend i.ln{height:3px;border-radius:2px;vertical-align:3px}
+.viz .calc{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-top:10px;font-variant-numeric:tabular-nums}
+.viz .calc table{border-collapse:separate;border-spacing:2px;width:auto;margin:0;font-size:12.5px}
+.viz .calc td{border:0;padding:2px 6px;text-align:center;background:var(--bg);border-radius:4px;font-weight:400;min-width:2.6em}
+.viz .calc .op{font-size:18px;color:var(--muted)}
+.viz .calc .cap{display:block;font-size:11.5px;color:var(--muted);text-align:center;margin-bottom:2px}
+.viz .verdict-yes{color:var(--green);font-weight:600}
+.viz .verdict-no{color:var(--amber);font-weight:600}
+.viz .err{color:var(--amber)}
+.bigq{font:700 17px/1.6 var(--serif);margin:26px 0 6px}
+@media (prefers-reduced-motion: reduce){.viz *{transition:none!important}}
+@media (max-width:640px){
+  figure.viz-fig{padding:12px 10px 10px}
+  .viz .ctls{gap:8px 12px}
+  .viz input[type=range]{width:120px}
+  /* 手机上每个滑杆独占一行, 长标签自动换行, 不撑出横向滚动条 */
+  .viz .ctl{width:100%}
+  .viz .ctl label{white-space:normal;flex:1 1 0;min-width:0;line-height:1.4}
+}
